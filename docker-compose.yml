@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  statsd-exporter:
+    image: prom/statsd-exporter:v0.28.0
+    mem_limit: 256m
+    container_name: statsd
+    ports:
+      - "8125:8125/udp" # StatsD UDP port
+      - "9102:9102" # Prometheus metrics port
+    command:
+      - '--statsd.listen-udp=:8125'
+    networks:
+      - app-network
+
+  baseline:
+    image: baseline:latest
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  baseline-layered:
+    image: baseline-layered:latest
+    ports:
+      - "8082:8082"
+    networks:
+      - app-network
+
+  baseline-no-starters:
+    image: baseline-no-starters:latest
+    ports:
+      - "8083:8083"
+    networks:
+      - app-network
+
+  baseline-no-starters-layered:
+    image: baseline-no-starters-layered:latest
+    ports:
+      - "8084:8084"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
